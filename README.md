@@ -1,4 +1,4 @@
-# 🗄️ MySQL Banco de Dados
+# 🗄️ MySQL Combat Tournament
 
 [![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-blue.svg)](https://www.mysql.com/)
 [![SQL](https://img.shields.io/badge/SQL-Standard-orange.svg)](https://en.wikipedia.org/wiki/SQL)
