@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Remover Fundo Roxo (#CB7CD9)</title>
+  <style>
+    body {
+      background: #141722;
+      color: #f3f5ff;
+      font-family: sans-serif;
+      padding: 24px;
+    }
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    canvas {
+      display: block;
+      max-width: 100%;
+      border: 1px solid #ffe600;
+      background: repeating-conic-gradient(#2a2f42 0% 25%, #1b1f2e 0% 50%) 50% / 16px 16px;
+    }
+    #btn-download {
+      display: none;
+      margin-top: 16px;
+      padding: 10px 16px;
+      background: #ffe600;
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Remover Fundo Roxo (#CB7CD9)</h2>
+
+  <div class="controles">
+    <input type="file" id="input-img" accept="image/*" />
+    <label>
+      Cor:
+      <input type="color" id="cor-alvo" value="#CB7CD9" />
+    </label>
+    <label>
+      Tolerância:
+      <input type="number" id="tolerancia" value="22" min="0" max="100" style="width: 65px;" />
+    </label>
+  </div>
+
+  <canvas id="tela"></canvas>
+  <a id="btn-download" download="sprite-sem-fundo.png">Baixar PNG sem fundo</a>
+
+  <script>
+    const inputImg = document.getElementById("input-img");
+    const corAlvo = document.getElementById("cor-alvo");
+    const tolInput = document.getElementById("tolerancia");
+    const canvas = document.getElementById("tela");
+    const ctx = canvas.getContext("2d");
+    const btnDownload = document.getElementById("btn-download");
+
+    let imagemAtual = null;
+    let nomeOriginal = "sprite";
+
+    function hexParaRgb(hex) {
+      const limpo = hex.replace("#", "");
+      const num = parseInt(limpo, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function processarImagem() {
+      if (!imagemAtual) return;
+
+      canvas.width = imagemAtual.naturalWidth;
+      canvas.height = imagemAtual.naturalHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(imagemAtual, 0, 0);
+
+      const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const dados = frame.data;
+      const [alvoR, alvoG, alvoB] = hexParaRgb(corAlvo.value);
+      const tol = Number(tolInput.value) || 0;
+
+      for (let i = 0; i < dados.length; i += 4) {
+        const r = dados[i];
+        const g = dados[i + 1];
+        const b = dados[i + 2];
+
+        const bateComRoxo =
+          Math.abs(r - alvoR) <= tol &&
+          Math.abs(g - alvoG) <= tol &&
+          Math.abs(b - alvoB) <= tol;
+
+        if (bateComRoxo) {
+          dados[i + 3] = 0; // Deixa o pixel transparente
+        }
+      }
+
+      ctx.putImageData(frame, 0, 0);
+
+      // Gera o arquivo PNG para download a partir do canvas
+      btnDownload.href = canvas.toDataURL("image/png");
+      btnDownload.download = `${nomeOriginal}-sem-fundo.png`;
+      btnDownload.style.display = "inline-block";
+    }
+
+    inputImg.addEventListener("change", (evento) => {
+      const arquivo = evento.target.files[0];
+      if (!arquivo) return;
+
+      nomeOriginal = arquivo.name.replace(/\.[^.]+$/, "");
+      const url = URL.createObjectURL(arquivo);
+      const img = new Image();
+
+      img.onload = () => {
+        imagemAtual = img;
+        processarImagem();
+        URL.revokeObjectURL(url);
+      };
+
+      img.src = url;
+    });
+
+    corAlvo.addEventListener("input", processarImagem);
+    tolInput.addEventListener("input", processarImagem);
+  </script>
+</body>
+</html>

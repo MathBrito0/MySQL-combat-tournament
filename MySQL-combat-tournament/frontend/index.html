@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARCADE VS // CROSS-FRANCHISE TOURNAMENT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/arcade.css" />
+</head>
+
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <div class="arcade-grid-bg" aria-hidden="true"></div>
+
+    <header class="arcade-header">
+        <div class="hud-topbar">
+            <span class="hud-blink">1P READY</span>
+            <span class="hud-center">FREE PLAY // CROSS-FRANCHISE</span>
+            <span class="hud-credit">CREDIT 02</span>
+        </div>
+
+        <div class="title-block">
+            <p class="arcade-sub">ARCADE FIGHTING SERIES • 2026</p>
+            <h1 class="arcade-title">WORLD FIGHTER <span class="title-accent">TOURNAMENT</span></h1>
+        </div>
+
+        <nav class="arcade-tabs" aria-label="Navegação do torneio">
+            <button class="tab-btn is-active" data-tab="roster">01. PLAYER SELECT</button>
+            <button class="tab-btn" data-tab="versus">02. VERSUS STAGE</button>
+        </nav>
+    </header>
+
+    <main class="arcade-main">
+        <section id="tab-roster" class="tab-panel is-active">
+            <div class="section-banner">
+                <h2>CHOOSE YOUR FIGHTER</h2>
+                <div id="franchise-filters" class="filter-group"></div>
+            </div>
+
+            <div class="roster-layout">
+                <div id="roster-grid" class="roster-grid"></div>
+                <aside id="fighter-detail" class="fighter-detail">
+                    <p class="detail-placeholder">SELECIONE UM LUTADOR NO PAINEL.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="tab-versus" class="tab-panel">
+            <div class="section-banner">
+                <h2>MATCHUP // BATTLE BRACKET</h2>
+            </div>
+            <div id="vs-spotlight" class="vs-spotlight"></div>
+            <div id="matches-list" class="matches-list"></div>
+        </section>
+    </main>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
